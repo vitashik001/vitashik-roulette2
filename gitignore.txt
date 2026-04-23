@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VITASHIK_001 Roulette</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body {
+  background: radial-gradient(circle at top, #1a1a1a, #000);
+}
+.wheel {
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  border: 6px solid orange;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 3s ease-out;
+}
+.segment {
+  position: absolute;
+  width: 50%;
+  height: 50%;
+  transform-origin: 100% 100%;
+}
+</style>
+</head>
+<body class="text-white flex flex-col items-center p-4">
+
+<!-- HEADER -->
+<div class="flex items-center gap-4 mb-6">
+  <img src="/mnt/data/file_000000008ffc720c882683dc0814817f.png" class="w-16 h-16 rounded-full border-2 border-orange-500">
+  <h1 class="text-2xl font-bold">VITASHIK_001</h1>
+</div>
+
+<!-- WHEEL -->
+<div class="relative mb-6">
+  <div id="wheel" class="wheel relative">
+    <div class="absolute text-center">КРУТИТЬ</div>
+  </div>
+</div>
+
+<button onclick="spin()" class="bg-orange-500 px-6 py-2 rounded-xl mb-6">🎡 Крутить</button>
+
+<!-- RESULT -->
+<div id="result" class="grid grid-cols-1 gap-4 w-full max-w-md">
+</div>
+
+<script>
+const weapons = [
+  {name: "M4A1", img: "https://i.imgur.com/7QZ6KQF.png"},
+  {name: "AK-74N", img: "https://i.imgur.com/1X6pRZK.png"},
+  {name: "HK416", img: "https://i.imgur.com/jXh3p6G.png"},
+  {name: "SCAR-L", img: "https://i.imgur.com/5bXnYzT.png"}
+];
+
+const armors = [
+  {name: "Лёгкая броня", img: "https://i.imgur.com/Vb6YQZP.png"},
+  {name: "Средняя броня", img: "https://i.imgur.com/2XzQK8M.png"},
+  {name: "Тяжёлая броня", img: "https://i.imgur.com/U8pX6bX.png"}
+];
+
+const helmets = [
+  {name: "Лёгкий шлем", img: "https://i.imgur.com/3mZ8qYp.png"},
+  {name: "Средний шлем", img: "https://i.imgur.com/7YkQZ4N.png"},
+  {name: "Тяжёлый шлем", img: "https://i.imgur.com/j9ZQX6L.png"}
+];
+
+function random(arr){
+  return arr[Math.floor(Math.random()*arr.length)];
+}
+
+function spin(){
+  const wheel = document.getElementById('wheel');
+  const deg = 3600 + Math.random()*360;
+  wheel.style.transform = `rotate(${deg}deg)`;
+
+  const weapon = random(weapons);
+  const armor = random(armors);
+  const helmet = random(helmets);
+
+  setTimeout(()=>{
+    document.getElementById('result').innerHTML = `
+      <div class="bg-gray-800 p-4 rounded-xl">
+        <img src="${weapon.img}" class="w-full mb-2">
+        🔫 ${weapon.name}
+      </div>
+      <div class="bg-gray-800 p-4 rounded-xl">
+        <img src="${armor.img}" class="w-full mb-2">
+        🦺 ${armor.name}
+      </div>
+      <div class="bg-gray-800 p-4 rounded-xl">
+        <img src="${helmet.img}" class="w-full mb-2">
+        🪖 ${helmet.name}
+      </div>
+    `;
+  }, 3000);
+}
+</script>
+
+</body>
+</html>
